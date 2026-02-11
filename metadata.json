@@ -1,0 +1,7 @@
+{
+  "name": "VybStudy",
+  "description": "An advanced AI-powered study assistant that transforms PDFs, Word docs, and PowerPoints into summaries, interactive flashcards, quizzes, and audio experiences using Gemini 3.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

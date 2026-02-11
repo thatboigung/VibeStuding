@@ -1,0 +1,66 @@
+
+export interface PodcastPart {
+  speaker: string;
+  text: string;
+  headline?: string;
+}
+
+export interface SavedAnalysis {
+  id: string;
+  docId: string;
+  docName: string;
+  type: 'summary' | 'flashcards' | 'quiz' | 'podcast';
+  content: any;
+  date: string;
+}
+
+export interface Document {
+  id: string;
+  name: string;
+  size: string;
+  date: string;
+  base64: string;
+  text?: string;
+  summary?: string;
+  podcastScript?: PodcastPart[];
+  flashcards?: Flashcard[];
+  quiz?: QuizQuestion[];
+}
+
+export interface Subject {
+  id: string;
+  name: string;
+  documentIds: string[];
+  collectiveSummary?: string;
+}
+
+export interface Flashcard {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface QuizQuestion {
+  question: string;
+  options: string[];
+  correctAnswer: number;
+  userAnswer?: number; // Tracking user's choice for results reveal
+}
+
+export interface QuizConfig {
+  count: number;
+  complexity: 'Easy' | 'Medium' | 'Hard';
+  type: 'General' | 'Exam';
+}
+
+export type AppView = 
+  | 'home' 
+  | 'viewer' 
+  | 'organized' 
+  | 'profile' 
+  | 'settings' 
+  | 'pro' 
+  | 'legal' 
+  | 'about';
+
+export type ViewerTab = 'read' | 'summary' | 'podcast' | 'flashcards' | 'quiz';
