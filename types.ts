@@ -20,6 +20,7 @@ export interface Document {
   size: string;
   date: string;
   base64: string;
+  mimeType: string;
   text?: string;
   summary?: string;
   podcastScript?: PodcastPart[];
@@ -32,6 +33,8 @@ export interface Subject {
   name: string;
   documentIds: string[];
   collectiveSummary?: string;
+  collectiveFlashcards?: Flashcard[];
+  collectiveQuiz?: QuizQuestion[];
 }
 
 export interface Flashcard {
@@ -53,14 +56,19 @@ export interface QuizConfig {
   type: 'General' | 'Exam';
 }
 
-export type AppView = 
-  | 'home' 
-  | 'viewer' 
-  | 'organized' 
-  | 'profile' 
-  | 'settings' 
-  | 'pro' 
-  | 'legal' 
-  | 'about';
+export type AppView =
+  | 'home'
+  | 'viewer'
+  | 'organized'
+  | 'profile'
+  | 'settings'
+  | 'pro'
+  | 'legal'
+  | 'about'
+  | 'subscription';
 
-export type ViewerTab = 'read' | 'summary' | 'podcast' | 'flashcards' | 'quiz';
+export type SubscriptionTier = 'free' | 'exam_pass' | 'pro_monthly' | 'scholar_annual';
+
+export type FeatureName = 'read_summary' | 'quizzes' | 'podcasts' | 'flow_maps';
+
+export type ViewerTab = 'read' | 'summary' | 'podcast' | 'flashcards' | 'quiz' | 'flow';

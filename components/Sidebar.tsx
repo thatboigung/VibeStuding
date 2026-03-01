@@ -4,6 +4,7 @@ import {
   X, User, Settings, CreditCard, ShieldCheck, Info, Share2, LogOut, 
   ChevronDown, ChevronRight, Bell, Moon, Lock, Sparkles, Gem, BarChart3, Zap
 } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 import { AppView } from '../types';
 
 interface SidebarProps {
@@ -14,6 +15,7 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onNavigate, onLogout }) => {
+  const { user } = useAuth();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const toggleDropdown = (id: string) => {
@@ -29,7 +31,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onNavigate, onLogout
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'VybStudy AI',
+          title: 'VibeStudin AI',
           text: 'Crush your exams with AI-powered flows!',
           url: window.location.href,
         });
@@ -64,7 +66,9 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onNavigate, onLogout
                 <Zap size={20} className="text-yellow-300" />
               </div>
               <div>
-                <p className="font-black text-gray-900 leading-none">John Doe</p>
+                <p className="font-black text-gray-900 leading-none truncate max-w-[150px]">
+                  {user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'VibeStudin Student'}
+                </p>
                 <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-1">Free Tier</p>
               </div>
             </div>
@@ -81,7 +85,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onNavigate, onLogout
               className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-indigo-50 text-gray-700 transition-all group"
             >
               <User size={20} className="text-indigo-400 group-hover:text-indigo-600" />
-              <span className="text-sm font-bold">Vyb Profile</span>
+              <span className="text-sm font-bold">Vibe Profile</span>
             </button>
 
             {/* Settings Dropdown */}
@@ -92,7 +96,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onNavigate, onLogout
               >
                 <div className="flex items-center gap-3">
                   <Settings size={20} className={openDropdown === 'settings' ? 'text-indigo-600' : 'text-indigo-400'} />
-                  <span className="text-sm font-bold">Vyb Settings</span>
+                  <span className="text-sm font-bold">Vibe Settings</span>
                 </div>
                 {openDropdown === 'settings' ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
               </button>
@@ -120,7 +124,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onNavigate, onLogout
               >
                 <div className="flex items-center gap-3">
                   <Sparkles size={20} className={openDropdown === 'pro' ? 'text-purple-600' : 'text-purple-400'} />
-                  <span className="text-sm font-black">Vyb Pro</span>
+                  <span className="text-sm font-black">Vibe Pro</span>
                 </div>
                 {openDropdown === 'pro' ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
               </button>
@@ -145,7 +149,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onNavigate, onLogout
               className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 text-gray-700 transition-all"
             >
               <ShieldCheck size={20} className="text-gray-400" />
-              <span className="text-sm font-bold">Vyb Legal</span>
+              <span className="text-sm font-bold">Vibe Legal</span>
             </button>
 
             {/* About */}
@@ -154,7 +158,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onNavigate, onLogout
               className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 text-gray-700 transition-all"
             >
               <Info size={20} className="text-gray-400" />
-              <span className="text-sm font-bold">About VybStudy</span>
+              <span className="text-sm font-bold">About VibeStudin</span>
             </button>
 
             {/* Share */}
@@ -163,7 +167,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onNavigate, onLogout
               className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 text-gray-700 transition-all"
             >
               <Share2 size={20} className="text-gray-400" />
-              <span className="text-sm font-bold">Invite to Vyb</span>
+              <span className="text-sm font-bold">Invite to Vibe</span>
             </button>
           </div>
 
@@ -174,7 +178,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onNavigate, onLogout
               className="w-full flex items-center gap-3 p-4 rounded-2xl bg-red-50 text-red-600 font-black text-xs uppercase tracking-widest hover:bg-red-100 transition-colors"
             >
               <LogOut size={18} />
-              Exit Vyb
+              Exit Vibe
             </button>
           </div>
         </div>

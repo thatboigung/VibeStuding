@@ -36,26 +36,32 @@ const RecentDocuments: React.FC<RecentDocumentsProps> = ({ documents, onSelect }
         </h2>
         <button className="text-indigo-600 text-sm font-semibold hover:underline">View all</button>
       </div>
-      
-      <div className="flex overflow-x-auto pb-4 gap-4 no-scrollbar">
+
+      <div className="flex flex-col gap-3">
         {documents.map((doc) => (
-          <div 
+          <div
             key={doc.id}
             onClick={() => onSelect(doc)}
-            className="flex-shrink-0 w-64 bg-white p-4 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all cursor-pointer group"
+            className="w-full bg-white p-4 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all cursor-pointer group flex items-center gap-4"
           >
-            <div className="flex items-start gap-4">
-              <div className={`${getIconBg(doc.name)} p-3 rounded-xl transition-colors`}>
-                {getDocIcon(doc.name)}
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-sm font-bold text-gray-800 truncate mb-1">{doc.name}</h3>
-                <p className="text-xs text-gray-500">{doc.size} • {doc.date}</p>
-              </div>
-              <ChevronRight className="text-gray-300 group-hover:text-indigo-400" size={18} />
+            <div className={`${getIconBg(doc.name)} p-3 rounded-xl transition-colors shrink-0`}>
+              {getDocIcon(doc.name)}
             </div>
-            <div className="mt-4 w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
-              <div className="bg-indigo-500 h-full w-[100%]" />
+
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm md:text-base font-bold text-gray-800 truncate">{doc.name}</h3>
+                  <p className="text-xs text-gray-500 font-medium">{doc.size} • {doc.date}</p>
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <div className="hidden md:block w-32 bg-gray-100 h-1.5 rounded-full overflow-hidden">
+                    <div className="bg-indigo-500 h-full w-[100%]" />
+                  </div>
+                  <ChevronRight className="text-gray-300 group-hover:text-indigo-400 transition-colors" size={20} />
+                </div>
+              </div>
             </div>
           </div>
         ))}
