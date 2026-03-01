@@ -661,8 +661,8 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
                   <div className="w-24 h-24 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center mb-10 shadow-xl shadow-blue-50">
                     <FileText size={48} />
                   </div>
-                  <h3 className="text-4xl font-black text-gray-950 mb-4 tracking-tighter">DeepSeek Summary</h3>
-                  <p className="text-gray-500 max-w-sm mb-10 text-lg font-medium leading-relaxed">Let DeepSeek-V3 analyze this document and generate a structured masterpiece summary for you.</p>
+                  <h3 className="text-4xl font-black text-gray-950 mb-4 tracking-tighter">AI Summary</h3>
+                  <p className="text-gray-500 max-w-sm mb-10 text-lg font-medium leading-relaxed">Let Gemini analyze this document and generate a structured masterpiece summary for you.</p>
                   <button
                     onClick={triggerSummary}
                     className="bg-indigo-600 text-white px-12 py-5 rounded-2xl font-black uppercase tracking-widest shadow-2xl shadow-indigo-100 hover:scale-105 active:scale-95 transition-all flex items-center gap-3 text-sm"
