@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Zap, Sparkles, Brain, Volume2, FileText, CheckCircle2, Heart, ChevronLeft, Github, Globe } from 'lucide-react';
+import { Zap, Sparkles, Brain, Volume2, FileText, CheckCircle2, Heart, ChevronLeft, Github, Globe, Target, Cpu, Users } from 'lucide-react';
 import Auth from './Auth';
 
 interface LandingPageProps {
@@ -14,13 +14,13 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
 
   const renderFeaturesPage = () => (
     <div className="py-12 md:py-20 px-6 max-w-7xl mx-auto animate-in fade-in slide-in-from-bottom-8 duration-500">
-      <button 
+      <button
         onClick={() => setSubPage('home')}
         className="flex items-center gap-2 text-indigo-600 font-black text-xs uppercase tracking-widest mb-8 hover:-translate-x-1 transition-transform"
       >
         <ChevronLeft size={16} /> Back to Home
       </button>
-      
+
       <div className="mb-20">
         <h2 className="text-xs font-black text-indigo-600 uppercase tracking-[0.4em] mb-4">The Capabilities</h2>
         <h1 className="text-4xl md:text-7xl font-black text-gray-900 tracking-tighter leading-none mb-6">
@@ -42,7 +42,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
             Upload PDFs, complex Word documents, or massive PowerPoint lecture decks. VibeStudin doesn't just "read" them—it builds a logical map of the content, understanding hierarchy, diagrams, and key definitions.
           </p>
         </div>
-        
+
         <div className="bg-white p-10 rounded-[3rem] border border-gray-100 shadow-xl shadow-gray-100/50 group">
           <div className="bg-purple-50 text-purple-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
             <Brain size={32} />
@@ -73,14 +73,14 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </p>
         </div>
       </div>
-      
+
       <div className="bg-indigo-600 rounded-[3rem] p-12 md:p-20 text-center text-white relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-indigo-500 to-purple-700 opacity-50 -z-10"></div>
         <Zap className="mx-auto mb-8 text-yellow-300 animate-bounce" size={64} />
         <h2 className="text-3xl md:text-5xl font-black mb-6">Ready to upgrade your GPA?</h2>
-        <button 
-           onClick={() => { onLogin(); }}
-           className="bg-white text-indigo-600 px-12 py-5 rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-transform"
+        <button
+          onClick={() => { onLogin(); }}
+          className="bg-white text-indigo-600 px-12 py-5 rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-transform"
         >
           Start Studying Now
         </button>
@@ -90,7 +90,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
 
   const renderAboutPage = () => (
     <div className="py-12 md:py-20 px-6 max-w-5xl mx-auto animate-in fade-in slide-in-from-bottom-8 duration-500">
-      <button 
+      <button
         onClick={() => setSubPage('home')}
         className="flex items-center gap-2 text-indigo-600 font-black text-xs uppercase tracking-widest mb-8 hover:-translate-x-1 transition-transform"
       >
@@ -107,53 +107,53 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
 
       <div className="prose prose-xl mx-auto mb-20">
         <p className="text-xl text-gray-600 font-medium leading-relaxed text-center">
-          VibeStudin was born in a dorm room during finals week. We realized that traditional study methods were broken. 
+          VibeStudin was born in a dorm room during finals week. We realized that traditional study methods were broken.
           Students spend 80% of their time organizing, highlighting, and transcribing notes, leaving only 20% for actual learning.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-20">
         <div className="text-center space-y-4">
-           <div className="bg-indigo-50 text-indigo-600 w-20 h-20 rounded-[2rem] flex items-center justify-center mx-auto shadow-lg shadow-indigo-100">
-              <Target size={32} />
-           </div>
-           <h3 className="text-xl font-black text-gray-900">Our Goal</h3>
-           <p className="text-sm text-gray-500 font-medium">To flip the 80/20 ratio—using AI to handle the manual labor so you can focus on mastery.</p>
+          <div className="bg-indigo-50 text-indigo-600 w-20 h-20 rounded-[2rem] flex items-center justify-center mx-auto shadow-lg shadow-indigo-100">
+            <Target size={32} />
+          </div>
+          <h3 className="text-xl font-black text-gray-900">Our Goal</h3>
+          <p className="text-sm text-gray-500 font-medium">To flip the 80/20 ratio—using AI to handle the manual labor so you can focus on mastery.</p>
         </div>
         <div className="text-center space-y-4">
-           <div className="bg-purple-50 text-purple-600 w-20 h-20 rounded-[2rem] flex items-center justify-center mx-auto shadow-lg shadow-purple-100">
-              <Cpu size={32} />
-           </div>
-           <h3 className="text-xl font-black text-gray-900">Our Tech</h3>
-           <p className="text-sm text-gray-500 font-medium">Powered by Google Gemini 3, we offer state-of-the-art context windows and reasoning capacity.</p>
+          <div className="bg-purple-50 text-purple-600 w-20 h-20 rounded-[2rem] flex items-center justify-center mx-auto shadow-lg shadow-purple-100">
+            <Cpu size={32} />
+          </div>
+          <h3 className="text-xl font-black text-gray-900">Our Tech</h3>
+          <p className="text-sm text-gray-500 font-medium">Powered by Google Gemini 3, we offer state-of-the-art context windows and reasoning capacity.</p>
         </div>
         <div className="text-center space-y-4">
-           <div className="bg-rose-50 text-rose-600 w-20 h-20 rounded-[2rem] flex items-center justify-center mx-auto shadow-lg shadow-rose-100">
-              <Users size={32} />
-           </div>
-           <h3 className="text-xl font-black text-gray-900">Our Community</h3>
-           <p className="text-sm text-gray-500 font-medium">Join over 1,000 students globally who have already replaced their static notes with dynamic Vibe sessions.</p>
+          <div className="bg-rose-50 text-rose-600 w-20 h-20 rounded-[2rem] flex items-center justify-center mx-auto shadow-lg shadow-rose-100">
+            <Users size={32} />
+          </div>
+          <h3 className="text-xl font-black text-gray-900">Our Community</h3>
+          <p className="text-sm text-gray-500 font-medium">Join over 1,000 students globally who have already replaced their static notes with dynamic Vibe sessions.</p>
         </div>
       </div>
 
       <div className="bg-white rounded-[3rem] p-12 border border-gray-100 shadow-sm text-center">
         <div className="flex justify-center -space-x-4 mb-8">
-          {[1,2,3,4,5].map(i => (
-             <img key={i} src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i+50}`} className="w-16 h-16 rounded-full border-4 border-white shadow-md" alt="Team member" />
+          {[1, 2, 3, 4, 5].map(i => (
+            <img key={i} src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 50}`} className="w-16 h-16 rounded-full border-4 border-white shadow-md" alt="Team member" />
           ))}
         </div>
         <h3 className="text-2xl font-black text-gray-900 mb-4">Meet the Flow Team</h3>
         <p className="text-gray-500 max-w-xl mx-auto mb-8 font-medium leading-relaxed">
-          We're a team of students and engineers obsessed with productivity and the future of human learning. 
+          We're a team of students and engineers obsessed with productivity and the future of human learning.
           VibeStudin is our contribution to a world where education is enhanced, not replaced, by AI.
         </p>
         <div className="flex justify-center gap-6">
-           <a href="#" className="p-3 bg-gray-50 rounded-2xl hover:bg-indigo-50 hover:text-indigo-600 transition-all">
-             <Github size={24} />
-           </a>
-           <a href="#" className="p-3 bg-gray-50 rounded-2xl hover:bg-indigo-50 hover:text-indigo-600 transition-all">
-             <Globe size={24} />
-           </a>
+          <a href="#" className="p-3 bg-gray-50 rounded-2xl hover:bg-indigo-50 hover:text-indigo-600 transition-all">
+            <Github size={24} />
+          </a>
+          <a href="#" className="p-3 bg-gray-50 rounded-2xl hover:bg-indigo-50 hover:text-indigo-600 transition-all">
+            <Globe size={24} />
+          </a>
         </div>
       </div>
     </div>
@@ -163,7 +163,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
     <div className="min-h-screen bg-[#F9FAFB] flex flex-col no-scrollbar selection:bg-indigo-100 selection:text-indigo-900">
       {/* Navbar */}
       <nav className="px-6 py-6 max-w-7xl mx-auto w-full flex justify-between items-center sticky top-0 bg-white/80 backdrop-blur-md z-[100] rounded-b-3xl shadow-sm border-x border-b border-gray-100">
-        <div 
+        <div
           className="flex items-center gap-2 cursor-pointer group"
           onClick={() => setSubPage('home')}
         >
@@ -173,19 +173,19 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           <h1 className="text-xl font-black text-gray-900 tracking-tight">VibeStudin</h1>
         </div>
         <div className="hidden md:flex items-center gap-8 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">
-          <button 
+          <button
             onClick={() => setSubPage('features')}
             className={`transition-colors ${subPage === 'features' ? 'text-indigo-600' : 'hover:text-indigo-600'}`}
           >
             Features
           </button>
-          <button 
+          <button
             onClick={() => setSubPage('about')}
             className={`transition-colors ${subPage === 'about' ? 'text-indigo-600' : 'hover:text-indigo-600'}`}
           >
             About
           </button>
-          <button 
+          <button
             onClick={() => { onLogin(); }}
             className="bg-indigo-600 text-white px-6 py-3 rounded-xl font-black shadow-xl shadow-indigo-100 hover:scale-105 active:scale-95 transition-all text-xs"
           >
@@ -207,26 +207,26 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                   <Sparkles size={16} className="text-indigo-600 animate-pulse" />
                   <span className="text-xs font-black text-indigo-600 uppercase tracking-widest">Next-Gen Learning v2.5</span>
                 </div>
-                
+
                 <h1 className="text-5xl md:text-7xl font-black text-gray-900 tracking-tighter leading-[0.9]">
                   Study with <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Confidance</span>
                 </h1>
-                
+
                 <p className="text-xl text-gray-500 max-w-lg leading-relaxed font-medium">
                   Master your course material in half the time. Turn boring PDFs, lecture slides, and notes into interactive study guides, custom quizzes, and audio notes you can listen to anywhere.
                 </p>
 
                 <div className="flex flex-wrap gap-4 pt-4">
-                   {[
-                     { icon: FileText, text: 'Multimodal AI' },
-                     { icon: Brain, text: 'Active Recall' },
-                     { icon: Volume2, text: 'Audio Flows' }
-                   ].map((item, i) => (
-                     <div key={i} className="flex items-center gap-2 bg-white px-4 py-3 rounded-2xl shadow-sm border border-gray-100 hover:scale-105 transition-transform">
-                       <item.icon size={18} className="text-indigo-500" />
-                       <span className="text-sm font-bold text-gray-700">{item.text}</span>
-                     </div>
-                   ))}
+                  {[
+                    { icon: FileText, text: 'Multimodal AI' },
+                    { icon: Brain, text: 'Active Recall' },
+                    { icon: Volume2, text: 'Audio Flows' }
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-2 bg-white px-4 py-3 rounded-2xl shadow-sm border border-gray-100 hover:scale-105 transition-transform">
+                      <item.icon size={18} className="text-indigo-500" />
+                      <span className="text-sm font-bold text-gray-700">{item.text}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -234,7 +234,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
               <div className="relative animate-in fade-in slide-in-from-right duration-700">
                 <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-[2.5rem] blur opacity-20"></div>
                 <div className="relative bg-white pt-2 pb-8 px-4 rounded-[2.5rem] shadow-2xl border border-gray-100">
-                   <Auth />
+                  <Auth />
                 </div>
               </div>
             </section>
@@ -256,36 +256,36 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-12">
-             <div className="space-y-4">
-                <h4 className="text-[10px] font-black text-gray-900 uppercase tracking-widest">Product</h4>
-                <ul className="text-sm font-bold text-gray-400 space-y-2">
-                  <li><button onClick={() => setSubPage('features')} className="hover:text-indigo-600">Features</button></li>
-                  <li><a href="#" className="hover:text-indigo-600">Pro Version</a></li>
-                  <li><a href="#" className="hover:text-indigo-600">Subject Hubs</a></li>
-                </ul>
-             </div>
-             <div className="space-y-4">
-                <h4 className="text-[10px] font-black text-gray-900 uppercase tracking-widest">Support</h4>
-                <ul className="text-sm font-bold text-gray-400 space-y-2">
-                  <li><a href="#" className="hover:text-indigo-600">Help Center</a></li>
-                  <li><a href="#" className="hover:text-indigo-600">Docs</a></li>
-                  <li><button onClick={() => setSubPage('about')} className="hover:text-indigo-600">About</button></li>
-                </ul>
-             </div>
-             <div className="space-y-4 col-span-2 md:col-span-1">
-                <h4 className="text-[10px] font-black text-gray-900 uppercase tracking-widest">Connect</h4>
-                <div className="flex gap-4">
-                   <a href="#" className="p-2 bg-gray-50 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition-colors"><Github size={20}/></a>
-                   <a href="#" className="p-2 bg-gray-50 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition-colors"><Globe size={20}/></a>
-                </div>
-             </div>
+            <div className="space-y-4">
+              <h4 className="text-[10px] font-black text-gray-900 uppercase tracking-widest">Product</h4>
+              <ul className="text-sm font-bold text-gray-400 space-y-2">
+                <li><button onClick={() => setSubPage('features')} className="hover:text-indigo-600">Features</button></li>
+                <li><a href="#" className="hover:text-indigo-600">Pro Version</a></li>
+                <li><a href="#" className="hover:text-indigo-600">Subject Hubs</a></li>
+              </ul>
+            </div>
+            <div className="space-y-4">
+              <h4 className="text-[10px] font-black text-gray-900 uppercase tracking-widest">Support</h4>
+              <ul className="text-sm font-bold text-gray-400 space-y-2">
+                <li><a href="#" className="hover:text-indigo-600">Help Center</a></li>
+                <li><a href="#" className="hover:text-indigo-600">Docs</a></li>
+                <li><button onClick={() => setSubPage('about')} className="hover:text-indigo-600">About</button></li>
+              </ul>
+            </div>
+            <div className="space-y-4 col-span-2 md:col-span-1">
+              <h4 className="text-[10px] font-black text-gray-900 uppercase tracking-widest">Connect</h4>
+              <div className="flex gap-4">
+                <a href="#" className="p-2 bg-gray-50 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition-colors"><Github size={20} /></a>
+                <a href="#" className="p-2 bg-gray-50 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition-colors"><Globe size={20} /></a>
+              </div>
+            </div>
           </div>
         </div>
         <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-gray-50 flex flex-col md:flex-row justify-between items-center gap-4">
-           <p className="text-[10px] font-black text-gray-300 uppercase tracking-[0.5em]">VibeStudin AI • 2024</p>
-           <div className="flex items-center gap-2 text-gray-300 text-[10px] font-black uppercase">
-             Made with <Heart size={12} className="text-rose-400" /> by the flow team.
-           </div>
+          <p className="text-[10px] font-black text-gray-300 uppercase tracking-[0.5em]">VibeStudin AI • 2024</p>
+          <div className="flex items-center gap-2 text-gray-300 text-[10px] font-black uppercase">
+            Made with <Heart size={12} className="text-rose-400" /> by the flow team.
+          </div>
         </div>
       </footer>
     </div>

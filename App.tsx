@@ -203,7 +203,13 @@ const AppContent: React.FC = () => {
       }
     } catch (e: any) {
       console.error('[Collective] Error:', e);
-      setError({ message: e.message || "Failed to generate collective insights.", isQuota: false });
+      const isDemandError = e?.message?.includes('503') || e?.message?.includes('demand');
+      setError({
+        message: isDemandError
+          ? "Gemini is currently juggling many documents! Please wait a moment and try your collective analysis again."
+          : (e.message || "Failed to generate collective insights."),
+        isQuota: false
+      });
     } finally {
       setIsGenerating(null);
     }
@@ -248,14 +254,23 @@ const AppContent: React.FC = () => {
       />
 
       {error && (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[90%] md:w-full max-w-xl animate-in slide-in-from-top duration-300">
-          <div className="bg-white border-l-4 border-red-500 shadow-2xl p-4 md:p-6 rounded-2xl flex items-start gap-4">
-            <AlertCircle className="text-red-500 mt-1 shrink-0" size={20} />
-            <div className="flex-1">
-              <p className="text-gray-900 font-black text-sm uppercase tracking-widest">VibeStudin Error</p>
-              <p className="text-gray-600 text-xs md:text-sm mt-1">{error.message}</p>
+        <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[200] w-full max-w-lg px-4 animate-in fade-in slide-in-from-top-6 duration-500">
+          <div className="bg-rose-50 border-2 border-rose-200 p-6 rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(225,29,72,0.2)] flex items-center justify-between gap-6 backdrop-blur-xl">
+            <div className="flex items-center gap-5">
+              <div className="w-12 h-12 bg-gradient-to-br from-rose-500 to-rose-600 text-white rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-rose-200">
+                <AlertCircle size={24} />
+              </div>
+              <div>
+                <p className="text-[10px] font-black text-rose-500 uppercase tracking-[0.3em] mb-1">System Alert</p>
+                <p className="text-sm font-bold text-rose-950 leading-tight">{error.message}</p>
+              </div>
             </div>
-            <button onClick={() => setError(null)} className="text-gray-400 p-1"><X size={18} /></button>
+            <button
+              onClick={() => setError(null)}
+              className="p-3 hover:bg-rose-100 rounded-2xl transition-all text-rose-400 hover:text-rose-600 active:scale-90"
+            >
+              <X size={20} />
+            </button>
           </div>
         </div>
       )}
@@ -269,10 +284,10 @@ const AppContent: React.FC = () => {
         />
       )}
 
-      <div className="flex-1 overflow-y-auto no-scrollbar">
+      <div className={`flex-1 no-scrollbar ${view === 'viewer' ? 'flex flex-col overflow-hidden' : 'overflow-y-auto'}`}>
         {view === 'viewer' && currentDoc ? (
-          <main className="flex-1 w-full p-4 md:p-6">
-            <div className="max-w-7xl mx-auto flex flex-col h-full">
+          <main className="flex-1 w-full p-4 md:p-6 min-h-0">
+            <div className="max-w-7xl mx-auto flex flex-col h-full min-h-0">
               <div className="flex items-center justify-between mb-4 md:mb-6">
                 <button
                   onClick={() => {

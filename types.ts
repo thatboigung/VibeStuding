@@ -24,8 +24,11 @@ export interface Document {
   text?: string;
   summary?: string;
   podcastScript?: PodcastPart[];
+  podcastAudio?: string;
   flashcards?: Flashcard[];
   quiz?: QuizQuestion[];
+  deepSummary?: string;
+  assignmentSolution?: string;
 }
 
 export interface Subject {
@@ -71,4 +74,4 @@ export type SubscriptionTier = 'free' | 'exam_pass' | 'pro_monthly' | 'scholar_a
 
 export type FeatureName = 'read_summary' | 'quizzes' | 'podcasts' | 'flow_maps';
 
-export type ViewerTab = 'read' | 'summary' | 'podcast' | 'flashcards' | 'quiz' | 'flow';
+export type ViewerTab = 'read' | 'summary' | 'podcast' | 'flashcards' | 'quiz' | 'flow' | 'assignment';

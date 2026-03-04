@@ -145,9 +145,6 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
     // Exam Pass rules
     if (planId === 'exam_pass') {
-      if (feature === 'flow_maps') {
-        return { allowed: false, reason: 'Requires Pro or Scholar tier' };
-      }
       if (feature === 'podcasts') {
         return usageCount < 2
           ? { allowed: true }
@@ -163,11 +160,11 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
           ? { allowed: true }
           : { allowed: false, reason: 'Free limit of 5 PDFs reached' };
       case 'quizzes':
+      case 'flow_maps':
         return usageCount < 3
           ? { allowed: true }
-          : { allowed: false, reason: 'Free limit of 3 quizzes/week reached' };
+          : { allowed: false, reason: `Free limit of 3 ${feature === 'quizzes' ? 'quizzes' : 'tutorials'}/week reached` };
       case 'podcasts':
-      case 'flow_maps':
         return { allowed: false, reason: 'This feature requires a Pro subscription' };
       default:
         return { allowed: false, reason: 'Feature locked' };
