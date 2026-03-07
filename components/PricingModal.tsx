@@ -38,7 +38,7 @@ const PricingModal: React.FC = () => {
       id: 'free',
       name: 'Starter',
       price: 0,
-      features: ['3 AI Uploads / Session', 'Basic Summary', '3 Quizzes / Week', 'Read Mode'],
+      features: ['3 Smart Uploads / Session', 'Basic Summary', '3 Quizzes / Week', 'Read Mode'],
       description: 'Essential tools for casual study.',
       highlight: false
     },
@@ -47,7 +47,7 @@ const PricingModal: React.FC = () => {
       name: 'Pro',
       price: 6.99,
       period: '/mo',
-      features: ['Unlimited AI Uploads', 'Unlimited Summaries', 'Study Podcasts', 'Interactive Flow-Maps', 'Custom Quizzes'],
+      features: ['Unlimited Smart Uploads', 'Unlimited Summaries', 'Study Podcasts', 'Interactive Flow-Maps', 'Custom Quizzes'],
       description: 'Unlock your full potential.',
       highlight: true
     },
@@ -56,7 +56,7 @@ const PricingModal: React.FC = () => {
       name: 'Scholar',
       price: 49.99,
       period: '/yr',
-      features: ['Everything in Pro', 'Faster AI Processing', 'Priority Support', 'Beta Access'],
+      features: ['Everything in Exam Pass', 'Smart Podcasts', 'Interactive Flow Maps', 'Priority Support', 'Beta Access'],
       description: 'Best for serious academic mastery.',
       highlight: false
     }
@@ -85,10 +85,10 @@ const PricingModal: React.FC = () => {
               <Sparkles size={14} /> Upgrade Your Mind
             </div>
             <h2 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight">
-              Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Vibe</span>
+              Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Study Style</span>
             </h2>
             <p className="text-slate-400 text-lg max-w-xl mx-auto">
-              Unlock AI Summaries, Study Podcasts, Interactive Flow-Maps, and Custom Quizzes with Pro.
+              Unlock Smart Summaries, Study Podcasts, Interactive Flow-Maps, and Custom Quizzes with Pro.
             </p>
           </div>
 

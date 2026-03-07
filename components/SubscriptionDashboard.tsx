@@ -34,7 +34,7 @@ const SubscriptionDashboard: React.FC<SubscriptionDashboardProps> = ({ onBack })
                         <h1 className="text-4xl md:text-6xl font-black text-gray-900 tracking-tighter">
                             Pick Your <span className="text-indigo-600">Power</span>
                         </h1>
-                        <p className="text-gray-500 mt-2 font-medium">Elevate your grades with AI-powered study flows.</p>
+                        <p className="text-gray-500 mt-2 font-medium">Elevate your grades with smart study flows.</p>
                     </div>
 
                     <div className="bg-white border border-gray-200 p-4 rounded-3xl flex items-center gap-4 shadow-sm">
@@ -103,7 +103,7 @@ const SubscriptionDashboard: React.FC<SubscriptionDashboardProps> = ({ onBack })
                 </div>
 
                 <div className="mt-20 text-center space-y-4">
-                    <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em]">Secure Payment Powered by VibeStudin</h4>
+                    <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em]">Secure Payment Powered by Study Mate</h4>
                     <div className="flex items-center justify-center gap-8 opacity-20 grayscale">
                         <span className="font-black italic text-xl">VISA</span>
                         <span className="font-black italic text-xl">STRIPE</span>

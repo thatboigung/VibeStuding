@@ -5,7 +5,7 @@ import {
   FileText, AlignLeft, Info, ExternalLink, FileType, Presentation,
   Download, Volume2, Brain, HelpCircle, Save, Maximize2, Minimize2,
   ChevronLeft, ChevronRight, Check, AlertCircle, Headphones, Play, Pause, Square, Music, List, Settings, Sparkles, X, RotateCcw, FastForward, PlayCircle, Plus,
-  Lock, Clipboard
+  Lock, Clipboard, Printer
 } from 'lucide-react';
 import {
   generatePodcastAudio,
@@ -15,7 +15,7 @@ import {
   generateQuiz,
   generateDeepSummary,
   generateAssignmentSolution
-} from '../services/geminiService';
+} from '../services/studyEngine';
 import { useGatekeeper } from '../hooks/useGatekeeper';
 
 interface DocumentAreaProps {
@@ -452,23 +452,23 @@ const FlashcardSlider: React.FC<{ cards: Flashcard[] }> = ({ cards }) => {
 const QuizResults: React.FC<{ questions: QuizQuestion[], onRetry: () => void, onSaveResults: () => void }> = ({ questions, onRetry, onSaveResults }) => {
   const score = questions.filter(q => q.userAnswer === q.correctAnswer).length;
   return (
-    <div className="max-w-3xl mx-auto py-12 px-6 animate-in fade-in duration-500 pb-32">
-      <div className="text-center mb-12">
-        <div className="w-24 h-24 bg-green-50 text-green-600 rounded-[2rem] flex items-center justify-center mx-auto mb-6 shadow-xl shadow-green-100/50">
-          <Check size={48} />
+    <div className="max-w-3xl mx-auto py-8 md:py-12 px-4 md:px-6 animate-in fade-in duration-500 pb-20 md:pb-32">
+      <div className="text-center mb-10 md:mb-12">
+        <div className="w-16 h-16 md:w-24 md:h-24 bg-green-50 text-green-600 rounded-[1.5rem] md:rounded-[2rem] flex items-center justify-center mx-auto mb-4 md:mb-6 shadow-xl shadow-green-100/50">
+          <Check className="w-8 h-8 md:w-12 md:h-12" />
         </div>
-        <h3 className="text-4xl font-black text-gray-900 tracking-tighter">Session Mastery: {score}/{questions.length}</h3>
-        <p className="text-gray-500 font-medium mt-2">Personalized active recall report based on your choices.</p>
+        <h3 className="text-2xl md:text-4xl font-black text-gray-900 tracking-tighter leading-tight">Mastery Score: {score}/{questions.length}</h3>
+        <p className="text-gray-500 font-medium mt-2 text-sm md:text-base">Here's how you did on your latest study session!</p>
       </div>
 
       <div className="space-y-8 mb-16">
         {questions.map((q, idx) => (
-          <div key={idx} className="bg-white p-10 rounded-[3rem] border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex items-start gap-6 mb-8">
-              <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 font-black text-sm shadow-sm ${q.userAnswer === q.correctAnswer ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}`}>
+          <div key={idx} className="bg-white p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex flex-col md:flex-row items-start gap-4 md:gap-6 mb-6 md:mb-8">
+              <div className={`w-8 h-8 md:w-10 md:h-10 rounded-xl md:rounded-2xl flex items-center justify-center shrink-0 font-black text-xs md:text-sm shadow-sm ${q.userAnswer === q.correctAnswer ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}`}>
                 {idx + 1}
               </div>
-              <h4 className="text-xl font-black text-gray-950 leading-tight">{q.question}</h4>
+              <h4 className="text-lg md:text-xl font-black text-gray-950 leading-tight">{q.question}</h4>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {q.options.map((opt, i) => {
@@ -487,9 +487,9 @@ const QuizResults: React.FC<{ questions: QuizQuestion[], onRetry: () => void, on
         ))}
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-6">
-        <button onClick={onRetry} className="flex-1 bg-white border-3 border-indigo-600 text-indigo-600 py-6 rounded-[1.5rem] font-black uppercase tracking-widest hover:bg-indigo-50 transition-all active:scale-95 shadow-xl shadow-indigo-100/20">Retry Session</button>
-        <button onClick={onSaveResults} className="flex-1 bg-indigo-600 text-white py-6 rounded-[1.5rem] font-black uppercase tracking-widest shadow-2xl shadow-indigo-200 hover:scale-[1.02] active:scale-95 transition-all">Save to Vyb History</button>
+      <div className="flex flex-col md:flex-row gap-4 md:gap-6">
+        <button onClick={onRetry} className="flex-1 bg-white border-2 md:border-3 border-indigo-600 text-indigo-600 py-4 md:py-6 rounded-2xl md:rounded-[1.5rem] font-black uppercase tracking-widest hover:bg-indigo-50 transition-all active:scale-95 shadow-xl shadow-indigo-100/20 text-xs md:text-sm">Retry Session</button>
+        <button onClick={onSaveResults} className="flex-1 bg-indigo-600 text-white py-4 md:py-6 rounded-2xl md:rounded-[1.5rem] font-black uppercase tracking-widest shadow-2xl shadow-indigo-200 hover:scale-[1.02] active:scale-95 transition-all text-xs md:text-sm">Save to History</button>
       </div>
     </div>
   );
@@ -520,10 +520,10 @@ const QuizView: React.FC<{ questions: QuizQuestion[], onFinish: (results: QuizQu
   const question = questions[idx];
 
   return (
-    <div className="max-w-2xl mx-auto py-16 px-6">
-      <div className="mb-4 text-[11px] font-black text-rose-500 uppercase tracking-[0.2em] bg-rose-50 px-4 py-1.5 rounded-full inline-block">Vyb Recall Quest {idx + 1} / {questions.length}</div>
-      <h3 className="text-3xl font-black text-gray-950 mb-12 tracking-tight leading-tight">{question.question}</h3>
-      <div className="space-y-5 mb-14">
+    <div className="max-w-2xl mx-auto py-8 md:py-16 px-4 md:px-6">
+      <div className="mb-4 text-[10px] md:text-[11px] font-black text-rose-500 uppercase tracking-[0.2em] bg-rose-50 px-3 md:px-4 py-1 md:py-1.5 rounded-full inline-block">Study Quest {idx + 1} / {questions.length}</div>
+      <h3 className="text-2xl md:text-3xl font-black text-gray-950 mb-8 md:mb-12 tracking-tight leading-tight">{question.question}</h3>
+      <div className="space-y-4 md:space-y-5 mb-10 md:mb-14">
         {question.options.map((opt, i) => (
           <button
             key={i} onClick={() => handleSelect(i)}
@@ -535,7 +535,7 @@ const QuizView: React.FC<{ questions: QuizQuestion[], onFinish: (results: QuizQu
         ))}
       </div>
       {selected !== null && (
-        <button onClick={next} className="w-full bg-indigo-700 text-white py-6 rounded-[1.5rem] font-black uppercase tracking-[0.3em] shadow-2xl shadow-indigo-200 hover:scale-[1.02] active:scale-95 transition-all text-sm">
+        <button onClick={next} className="w-full bg-indigo-700 text-white py-5 md:py-6 rounded-[1.25rem] md:rounded-[1.5rem] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] shadow-2xl shadow-indigo-200 hover:scale-[1.02] active:scale-95 transition-all text-xs md:text-sm">
           {idx === questions.length - 1 ? 'Reveal Results' : 'Continue Quest'}
         </button>
       )}
@@ -546,31 +546,31 @@ const QuizView: React.FC<{ questions: QuizQuestion[], onFinish: (results: QuizQu
 const FlashcardConfigView: React.FC<{ onGenerate: (count: number) => void }> = ({ onGenerate }) => {
   const [count, setCount] = useState(10);
   return (
-    <div className="max-w-xl mx-auto py-20 animate-in fade-in zoom-in duration-300">
-      <div className="text-center mb-12">
-        <div className="w-20 h-20 bg-indigo-50 text-indigo-600 rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-xl shadow-indigo-100/50">
-          <Brain size={40} />
+    <div className="max-w-xl mx-auto py-10 md:py-20 animate-in fade-in zoom-in duration-300">
+      <div className="text-center mb-8 md:mb-12 px-4">
+        <div className="w-16 h-16 md:w-20 md:h-20 bg-indigo-50 text-indigo-600 rounded-[1.5rem] md:rounded-[2rem] flex items-center justify-center mx-auto mb-6 md:mb-8 shadow-xl shadow-indigo-100/50">
+          <Brain className="w-8 h-8 md:w-10 md:h-10" />
         </div>
-        <h3 className="text-4xl font-black text-gray-950 tracking-tighter">Vibe Tutorial Mode</h3>
-        <p className="text-gray-500 font-medium text-lg mt-2">Deep dive into the core concepts of your document.</p>
+        <h3 className="text-2xl md:text-4xl font-black text-gray-950 tracking-tighter">Study Mode</h3>
+        <p className="text-gray-500 font-medium text-base md:text-lg mt-2">Deep dive into the core concepts and master your material.</p>
       </div>
-      <div className="bg-white p-12 rounded-[3rem] border border-gray-100 shadow-sm space-y-12">
-        <div className="space-y-6 text-center">
+      <div className="bg-white p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] border border-gray-100 shadow-sm space-y-10 md:space-y-12 mx-4">
+        <div className="space-y-4 md:space-y-6 text-center">
           <div className="flex flex-col items-center">
-            <span className="text-8xl font-black text-indigo-700 tracking-tighter">{count}</span>
-            <p className="text-[11px] font-black uppercase tracking-widest text-gray-400 mt-2">Study Concepts</p>
+            <span className="text-6xl md:text-8xl font-black text-indigo-700 tracking-tighter">{count}</span>
+            <p className="text-[10px] md:text-[11px] font-black uppercase tracking-widest text-gray-400 mt-1 md:mt-2">Study Concepts</p>
           </div>
           <input
             type="range" min="5" max="30" step="1"
             value={count} onChange={(e) => setCount(parseInt(e.target.value))}
-            className="w-full h-3 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+            className="w-full h-2 md:h-3 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-indigo-600"
           />
         </div>
         <button
           onClick={() => onGenerate(count)}
-          className="w-full bg-indigo-700 text-white py-6 rounded-[1.5rem] font-black uppercase tracking-[0.2em] shadow-2xl shadow-indigo-200 hover:scale-105 active:scale-95 transition-all"
+          className="w-full bg-indigo-700 text-white py-4 md:py-6 rounded-2xl md:rounded-[1.5rem] font-black uppercase tracking-widest md:tracking-[0.2em] shadow-2xl shadow-indigo-200 hover:scale-105 active:scale-95 transition-all text-sm"
         >
-          Initialize Tutorial <Sparkles size={20} className="ml-2 inline" />
+          Start Study Session <Sparkles size={18} className="md:w-5 md:h-5 ml-2 inline" />
         </button>
       </div>
     </div>
@@ -581,42 +581,42 @@ const QuizConfigView: React.FC<{ onGenerate: (config: QuizConfig) => void }> = (
   const [config, setConfig] = useState<QuizConfig>({ count: 10, complexity: 'Medium', type: 'General' });
 
   return (
-    <div className="max-w-xl mx-auto py-12 animate-in fade-in zoom-in duration-300">
-      <div className="text-center mb-12">
-        <div className="w-20 h-20 bg-rose-50 text-rose-500 rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-xl shadow-rose-100/50">
-          <Settings size={40} />
+    <div className="max-w-xl mx-auto py-8 md:py-12 animate-in fade-in zoom-in duration-300">
+      <div className="text-center mb-10 md:mb-12 px-4">
+        <div className="w-16 h-16 md:w-20 md:h-20 bg-rose-50 text-rose-500 rounded-[1.5rem] md:rounded-[2rem] flex items-center justify-center mx-auto mb-6 md:mb-8 shadow-xl shadow-rose-100/50">
+          <Settings className="w-8 h-8 md:w-10 md:h-10" />
         </div>
-        <h3 className="text-4xl font-black text-gray-950 tracking-tighter">Mission Control</h3>
-        <p className="text-gray-500 font-medium text-lg mt-2">Target your weak points with precision.</p>
+        <h3 className="text-2xl md:text-4xl font-black text-gray-950 tracking-tighter">Quiz Setup</h3>
+        <p className="text-gray-500 font-medium text-base md:text-lg mt-2">Set up your quiz to focus on what you want to practice today.</p>
       </div>
 
-      <div className="space-y-10 bg-white p-12 rounded-[3rem] border border-gray-100 shadow-sm">
-        <div className="space-y-6">
-          <label className="text-[11px] font-black uppercase tracking-widest text-gray-400">Question Intensity: {config.count}</label>
+      <div className="space-y-8 md:space-y-10 bg-white p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] border border-gray-100 shadow-sm mx-4">
+        <div className="space-y-4 md:space-y-6">
+          <label className="text-[10px] md:text-[11px] font-black uppercase tracking-widest text-gray-400">Number of Questions: {config.count}</label>
           <input
             type="range" min="5" max="30" step="5"
             value={config.count} onChange={(e) => setConfig({ ...config, count: parseInt(e.target.value) })}
-            className="w-full h-3 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-rose-500"
+            className="w-full h-2 md:h-3 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-rose-500"
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-6">
-          <div className="space-y-4">
-            <label className="text-[11px] font-black uppercase tracking-widest text-gray-400">Toughness</label>
-            <select value={config.complexity} onChange={(e) => setConfig({ ...config, complexity: e.target.value as any })} className="w-full p-5 bg-gray-50 border-none rounded-[1.5rem] font-black text-sm text-gray-950 outline-none focus:ring-4 focus:ring-rose-200 shadow-inner">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <div className="space-y-3 md:space-y-4">
+            <label className="text-[10px] md:text-[11px] font-black uppercase tracking-widest text-gray-400">Difficulty</label>
+            <select value={config.complexity} onChange={(e) => setConfig({ ...config, complexity: e.target.value as any })} className="w-full p-4 md:p-5 bg-gray-50 border-none rounded-2xl md:rounded-[1.5rem] font-black text-xs md:text-sm text-gray-950 outline-none focus:ring-4 focus:ring-rose-200 shadow-inner">
               <option>Easy</option><option>Medium</option><option>Hard</option>
             </select>
           </div>
-          <div className="space-y-4">
-            <label className="text-[11px] font-black uppercase tracking-widest text-gray-400">Vyb Type</label>
-            <select value={config.type} onChange={(e) => setConfig({ ...config, type: e.target.value as any })} className="w-full p-5 bg-gray-50 border-none rounded-[1.5rem] font-black text-sm text-gray-950 outline-none focus:ring-4 focus:ring-rose-200 shadow-inner">
+          <div className="space-y-3 md:space-y-4">
+            <label className="text-[10px] md:text-[11px] font-black uppercase tracking-widest text-gray-400">Type</label>
+            <select value={config.type} onChange={(e) => setConfig({ ...config, type: e.target.value as any })} className="w-full p-4 md:p-5 bg-gray-50 border-none rounded-2xl md:rounded-[1.5rem] font-black text-xs md:text-sm text-gray-950 outline-none focus:ring-4 focus:ring-rose-200 shadow-inner">
               <option value="General">Study Flow</option><option value="Exam">Final Exam</option>
             </select>
           </div>
         </div>
 
-        <button onClick={() => onGenerate(config)} className="w-full bg-rose-500 text-white py-6 rounded-[1.5rem] font-black uppercase tracking-[0.2em] shadow-2xl shadow-rose-200 hover:scale-105 active:scale-95 transition-all">
-          Generate Quest <Sparkles size={20} className="ml-2 inline" />
+        <button onClick={() => onGenerate(config)} className="w-full bg-rose-500 text-white py-4 md:py-6 rounded-2xl md:rounded-[1.5rem] font-black uppercase tracking-widest md:tracking-[0.2em] shadow-2xl shadow-rose-200 hover:scale-105 active:scale-95 transition-all text-sm">
+          Start Quiz <Sparkles size={18} className="md:w-5 md:h-5 ml-2 inline" />
         </button>
       </div>
     </div>
@@ -629,6 +629,10 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
   const [viewMode, setViewMode] = useState<'grid' | 'slider'>('slider');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const { gatekeep } = useGatekeeper();
+
+  const handlePrint = (tabName: string) => {
+    window.print();
+  };
 
   const handleTabChange = (newTab: ViewerTab) => {
     setTab(newTab);
@@ -658,8 +662,8 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
     } catch (e: any) {
       console.error(e);
       setErrorMessage(e?.message?.includes('503') || e?.message?.includes('demand')
-        ? "Gemini is currently very busy. Please take a short break and try again in a moment!"
-        : "Failed to generate podcast. Please try again later.");
+        ? "We're juggling a lot of study sessions right now! Give us a quick moment and try again."
+        : "Oops, we couldn't create your podcast. Let's try once more?");
     } finally { onGeneratingState(null); }
   };
 
@@ -673,7 +677,7 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
       onUpdateDoc({ summary: summary || 'No summary available.' });
     } catch (e: any) {
       console.error(e);
-      setErrorMessage("The model is experiencing high demand. Please wait a bit before trying again.");
+      setErrorMessage("Lots of people are studying today! Let's wait a few seconds and try once more.");
     } finally { onGeneratingState(null); }
   };
 
@@ -688,7 +692,7 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
       onUpdateDoc({ flashcards: newDeck });
     } catch (e: any) {
       console.error(e);
-      setErrorMessage("AI is currently handling many requests. Please try again in 30 seconds!");
+      setErrorMessage("Whew! We're processing a lot of notes right now. Let's try again in 30 seconds!");
     } finally { onGeneratingState(null); }
   };
   const triggerDeepSummary = async () => {
@@ -699,7 +703,7 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
       onUpdateDoc({ deepSummary: deepSummary || 'No deep summary available.' });
     } catch (e: any) {
       console.error(e);
-      setErrorMessage("High demand detected. Gemini needs a moment to breathe! Please try again soon.");
+      setErrorMessage("We're catching our breath from all the studying! Try again in a few seconds.");
     } finally { onGeneratingState(null); }
   };
 
@@ -714,7 +718,7 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
       setShowResults(false);
     } catch (e: any) {
       console.error(e);
-      setErrorMessage("Quiz engine is busy. Let's try again in a bit!");
+      setErrorMessage("We're setting up other quizzes right now. Let's try again in a bit!");
     } finally { onGeneratingState(null); }
   };
 
@@ -726,7 +730,7 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
       onUpdateDoc({ assignmentSolution: solution || 'No assignment solution available.' });
     } catch (e: any) {
       console.error(e);
-      setErrorMessage("Assignment solver is currently in high demand. Please try again in a few minutes.");
+      setErrorMessage("We're hard at work on other assignments. Give us a few minutes!");
     } finally { onGeneratingState(null); }
   };
 
@@ -741,13 +745,23 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
 
   return (
     <div className={`bg-white rounded-2xl md:rounded-3xl shadow-xl border border-gray-100 flex flex-col overflow-hidden transition-all duration-500 ${isFullScreen ? 'fixed inset-0 z-[200] h-screen w-screen rounded-none' : 'min-h-[800px] flex-1 relative'}`}>
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between border-b bg-gray-50/90 backdrop-blur-xl px-4 md:px-6 py-2 md:py-0 shrink-0 z-30">
-        <div className="flex overflow-x-auto no-scrollbar gap-1 md:gap-4 flex-1">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between border-b bg-gray-50/90 backdrop-blur-xl px-1 md:px-6 py-1 md:py-0 shrink-0 z-30">
+        <div className="flex justify-around md:justify-start md:overflow-x-auto no-scrollbar gap-1 md:gap-4 flex-1 scroll-smooth snap-x snap-mandatory">
           {tabs.map(t => (
-            <button key={t.id} onClick={() => handleTabChange(t.id)} className={`flex items-center gap-2 px-3 md:px-6 py-4 md:py-6 text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] transition-all relative shrink-0 ${tab === t.id ? 'text-indigo-600' : 'text-gray-400 hover:text-gray-700'}`}>
-              <t.icon size={16} />
-              <span className="hidden sm:inline">{t.label}</span>
-              {tab === t.id && <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-indigo-600 rounded-t-full shadow-lg shadow-indigo-200" />}
+            <button
+              key={t.id}
+              onClick={() => handleTabChange(t.id)}
+              className={`flex-shrink-0 snap-start flex items-center gap-2 px-4 md:px-6 py-4 md:py-5 border-b-2 transition-all relative
+                ${tab === t.id
+                  ? 'border-indigo-600 text-indigo-700 bg-white/50'
+                  : 'border-transparent text-gray-400 hover:text-gray-600 hover:border-gray-200'}
+              `}
+            >
+              <t.icon size={20} className={`md:w-[18px] md:h-[18px] ${tab === t.id ? 'text-indigo-600' : ''}`} />
+              <span className="hidden md:inline text-[10px] md:text-xs font-black uppercase tracking-widest whitespace-nowrap">{t.label}</span>
+              {tab === t.id && (
+                <div className="absolute inset-x-0 bottom-[-2px] h-[2px] bg-indigo-600 animate-in fade-in duration-300" />
+              )}
             </button>
           ))}
         </div>
@@ -782,8 +796,8 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
         {isGenerating === tab && (
           <div className="absolute inset-0 z-50 bg-white/98 backdrop-blur-md flex flex-col items-center justify-center text-center p-12 animate-in fade-in duration-300">
             <div className="w-20 h-20 border-5 border-indigo-600 border-t-transparent rounded-full animate-spin mb-8 shadow-2xl shadow-indigo-100" />
-            <h3 className="text-3xl font-black text-gray-950 mb-3 tracking-tighter">AI Vyb Generation...</h3>
-            <p className="text-gray-500 font-bold text-lg max-w-sm">Gemini 3 is synthesizing deep context for your session.</p>
+            <h3 className="text-3xl font-black text-gray-950 mb-3 tracking-tighter">Generating..</h3>
+            <p className="text-gray-500 font-bold text-lg max-w-sm">Our engine is synthesizing deep context for your session.</p>
           </div>
         )}
 
@@ -802,29 +816,29 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
         )}
 
         {tab === 'summary' && (
-          <div className="p-8 md:p-20 overflow-y-auto no-scrollbar flex-1 bg-white">
+          <div className="p-4 md:p-20 overflow-y-auto no-scrollbar flex-1 bg-white">
             <div className="max-w-5xl mx-auto">
               {document.summary && document.summary !== 'No summary available.' ? (
                 <>
-                  <div className="flex justify-end mb-12">
-                    <button onClick={() => onSave('summary')} className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-indigo-700 bg-indigo-50 px-6 py-3.5 rounded-[1.25rem] border-2 border-indigo-100 hover:bg-indigo-100 transition-all shadow-sm active:scale-95">
-                      <Save size={16} /> Save Master Analysis
+                  <div className="flex justify-end mb-12 print:hidden">
+                    <button onClick={() => handlePrint('Summary')} className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-indigo-700 bg-indigo-50 px-6 py-3.5 rounded-[1.25rem] border-2 border-indigo-100 hover:bg-indigo-100 transition-all shadow-sm active:scale-95">
+                      <Printer size={16} /> Print Summary
                     </button>
                   </div>
                   <MarkdownView content={document.summary} />
                 </>
               ) : (
-                <div className="flex flex-col items-center justify-center py-20 text-center animate-in zoom-in duration-500">
-                  <div className="w-24 h-24 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center mb-10 shadow-xl shadow-blue-50">
-                    <FileText size={48} />
+                <div className="flex flex-col items-center justify-center py-10 md:py-20 text-center animate-in zoom-in duration-500">
+                  <div className="w-16 h-16 md:w-24 md:h-24 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center mb-6 md:mb-10 shadow-xl shadow-blue-50">
+                    <FileText className="w-8 h-8 md:w-12 md:h-12" />
                   </div>
-                  <h3 className="text-4xl font-black text-gray-950 mb-4 tracking-tighter">AI Summary</h3>
-                  <p className="text-gray-500 max-w-sm mb-10 text-lg font-medium leading-relaxed">Let Gemini analyze this document and generate a structured masterpiece summary for you.</p>
+                  <h3 className="text-2xl md:text-4xl font-black text-gray-950 mb-3 md:mb-4 tracking-tighter">Smart Summary</h3>
+                  <p className="text-gray-500 max-w-sm mb-8 md:mb-10 text-base md:text-lg font-medium leading-relaxed">Let's turn this document into a clear, structured summary to help you master the material faster.</p>
                   <button
                     onClick={triggerSummary}
-                    className="bg-indigo-600 text-white px-12 py-5 rounded-2xl font-black uppercase tracking-widest shadow-2xl shadow-indigo-100 hover:scale-105 active:scale-95 transition-all flex items-center gap-3 text-sm"
+                    className="bg-indigo-600 text-white px-8 md:px-12 py-4 md:py-5 rounded-2xl font-black uppercase tracking-widest shadow-2xl shadow-indigo-100 hover:scale-105 active:scale-95 transition-all flex items-center gap-3 text-xs md:text-sm"
                   >
-                    Generate Summary <Sparkles size={20} />
+                    Generate Summary <Sparkles size={18} className="md:w-5 md:h-5" />
                   </button>
                 </div>
               )}
@@ -836,9 +850,9 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
           <div className="flex-1 overflow-hidden bg-white flex flex-col">
             {document.podcastScript ? (
               <>
-                <div className="px-6 py-4 flex justify-end border-b bg-gray-50/50">
-                  <button onClick={() => onSave('podcast')} className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-indigo-700 bg-white px-5 py-3 rounded-xl border border-indigo-100 hover:bg-indigo-50 transition-all shadow-sm active:scale-95">
-                    <Save size={14} /> Save Master Analysis
+                <div className="px-6 py-4 flex justify-end border-b bg-gray-50/50 print:hidden">
+                  <button onClick={() => handlePrint('Podcast Script')} className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-indigo-700 bg-white px-5 py-3 rounded-xl border border-indigo-100 hover:bg-indigo-50 transition-all shadow-sm active:scale-95">
+                    <Printer size={14} /> Print Podcast Script
                   </button>
                 </div>
                 <PodcastViewer
@@ -848,21 +862,21 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
                 />
               </>
             ) : (
-              <div className="flex flex-col items-center justify-center h-full p-20 text-center animate-in zoom-in duration-500">
-                <div className="w-32 h-32 bg-purple-50 text-purple-600 rounded-[3rem] flex items-center justify-center mb-10 shadow-2xl shadow-purple-100/50">
-                  <Headphones size={64} />
+              <div className="flex flex-col items-center justify-center h-full p-8 md:p-20 text-center animate-in zoom-in duration-500">
+                <div className="w-24 h-24 md:w-32 md:h-32 bg-purple-50 text-purple-600 rounded-[2rem] md:rounded-[3rem] flex items-center justify-center mb-8 md:mb-10 shadow-2xl shadow-purple-100/50">
+                  <Headphones className="w-12 h-12 md:w-16 md:h-16" />
                 </div>
-                <h3 className="text-5xl font-black text-gray-950 mb-6 tracking-tighter">Vyb Podcast Deep Dive</h3>
-                <p className="text-gray-500 max-w-md mb-12 text-xl font-medium leading-relaxed">Synthesize this document into a natural discussion between two AI hosts. Master concepts by listening.</p>
+                <h3 className="text-3xl md:text-5xl font-black text-gray-950 mb-4 md:mb-6 tracking-tighter">Podcast Deep Dive</h3>
+                <p className="text-gray-500 max-w-md mb-10 md:mb-12 text-lg md:text-xl font-medium leading-relaxed">Turn your notes into a natural discussion between two hosts. Master concepts by listening on the go.</p>
                 <button
                   onClick={startPodcastGeneration}
                   disabled={isGenerating === 'podcast'}
-                  className="relative overflow-hidden bg-indigo-700 text-white px-16 py-6 rounded-[2rem] font-black uppercase tracking-[0.3em] shadow-2xl shadow-indigo-200 hover:scale-105 active:scale-95 transition-all flex items-center gap-4 text-sm disabled:opacity-50"
+                  className="relative overflow-hidden bg-indigo-700 text-white px-10 md:px-16 py-5 md:py-6 rounded-[1.5rem] md:rounded-[2rem] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] shadow-2xl shadow-indigo-200 hover:scale-105 active:scale-95 transition-all flex items-center gap-3 md:gap-4 text-xs md:text-sm disabled:opacity-50"
                 >
                   {isGenerating === 'podcast' ? (
-                    <>Processing Analysis... <div className="w-5 h-5 border-3 border-white/30 border-t-white rounded-full animate-spin" /></>
+                    <>Processing Analysis... <div className="w-4 h-4 md:w-5 md:h-5 border-2 md:border-3 border-white/30 border-t-white rounded-full animate-spin" /></>
                   ) : (
-                    <>Generate Podcast <Sparkles size={24} /></>
+                    <>Generate Podcast <Sparkles size={20} className="md:w-6 md:h-6" /></>
                   )}
                 </button>
               </div>
@@ -871,29 +885,29 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
         )}
 
         {tab === 'flow' && (
-          <div className="p-8 md:p-20 overflow-y-auto no-scrollbar flex-1 bg-white">
+          <div className="p-4 md:p-20 overflow-y-auto no-scrollbar flex-1 bg-white">
             <div className="max-w-5xl mx-auto">
               {document.deepSummary && document.deepSummary !== 'No deep summary available.' ? (
                 <>
-                  <div className="flex justify-end mb-12">
-                    <button onClick={() => onSave('summary')} className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-indigo-700 bg-indigo-50 px-6 py-3.5 rounded-[1.25rem] border-2 border-indigo-100 hover:bg-indigo-100 transition-all shadow-sm active:scale-95">
-                      <Save size={16} /> Save Master Analysis
+                  <div className="flex justify-end mb-12 print:hidden">
+                    <button onClick={() => handlePrint('Deep Summary')} className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-indigo-700 bg-indigo-50 px-6 py-3.5 rounded-[1.25rem] border-2 border-indigo-100 hover:bg-indigo-100 transition-all shadow-sm active:scale-95">
+                      <Printer size={16} /> Print Deep Summary
                     </button>
                   </div>
                   <MarkdownView content={document.deepSummary} />
                 </>
               ) : (
-                <div className="flex flex-col items-center justify-center py-20 text-center animate-in zoom-in duration-500">
-                  <div className="w-24 h-24 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-10 shadow-xl shadow-indigo-50">
-                    <Sparkles size={48} />
+                <div className="flex flex-col items-center justify-center py-10 md:py-20 text-center animate-in zoom-in duration-500">
+                  <div className="w-16 h-16 md:w-24 md:h-24 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-6 md:mb-10 shadow-xl shadow-indigo-50">
+                    <Sparkles className="w-8 h-8 md:w-12 md:h-12" />
                   </div>
-                  <h3 className="text-4xl font-black text-gray-950 mb-4 tracking-tighter">AI Deep Summary</h3>
-                  <p className="text-gray-500 max-w-sm mb-10 text-lg font-medium leading-relaxed">Let Gemini analyze this document and generate a more explanatory, deep-dive summary for you.</p>
+                  <h3 className="text-2xl md:text-4xl font-black text-gray-950 mb-3 md:mb-4 tracking-tighter">Deep Summary</h3>
+                  <p className="text-gray-500 max-w-sm mb-8 md:mb-10 text-base md:text-lg font-medium leading-relaxed">Get a detailed, deep-dive explanation of your material. Perfect for complex topics!</p>
                   <button
                     onClick={triggerDeepSummary}
-                    className="bg-indigo-600 text-white px-12 py-5 rounded-2xl font-black uppercase tracking-widest shadow-2xl shadow-indigo-100 hover:scale-105 active:scale-95 transition-all flex items-center gap-3 text-sm"
+                    className="bg-indigo-600 text-white px-8 md:px-12 py-4 md:py-5 rounded-2xl font-black uppercase tracking-widest shadow-2xl shadow-indigo-100 hover:scale-105 active:scale-95 transition-all flex items-center gap-3 text-xs md:text-sm"
                   >
-                    Generate Deep Summary <Sparkles size={20} />
+                    Generate Deep Summary <Sparkles size={18} className="md:w-5 md:h-5" />
                   </button>
                 </div>
               )}
@@ -902,29 +916,29 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
         )}
 
         {tab === 'assignment' && (
-          <div className="p-8 md:p-20 overflow-y-auto no-scrollbar flex-1 bg-white">
+          <div className="p-4 md:p-20 overflow-y-auto no-scrollbar flex-1 bg-white">
             <div className="max-w-5xl mx-auto">
               {document.assignmentSolution && document.assignmentSolution !== 'No assignment solution available.' ? (
                 <>
-                  <div className="flex justify-end mb-12">
-                    <button onClick={() => onSave('summary')} className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-indigo-700 bg-indigo-50 px-6 py-3.5 rounded-[1.25rem] border-2 border-indigo-100 hover:bg-indigo-100 transition-all shadow-sm active:scale-95">
-                      <Save size={16} /> Save Master Analysis
+                  <div className="flex justify-end mb-12 print:hidden">
+                    <button onClick={() => handlePrint('Assignment Solution')} className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-indigo-700 bg-indigo-50 px-6 py-3.5 rounded-[1.25rem] border-2 border-indigo-100 hover:bg-indigo-100 transition-all shadow-sm active:scale-95">
+                      <Printer size={16} /> Print Solution
                     </button>
                   </div>
                   <MarkdownView content={document.assignmentSolution} />
                 </>
               ) : (
-                <div className="flex flex-col items-center justify-center py-20 text-center animate-in zoom-in duration-500">
-                  <div className="w-24 h-24 bg-rose-50 text-rose-600 rounded-3xl flex items-center justify-center mb-10 shadow-xl shadow-rose-50">
-                    <Clipboard size={48} />
+                <div className="flex flex-col items-center justify-center py-10 md:py-20 text-center animate-in zoom-in duration-500">
+                  <div className="w-16 h-16 md:w-24 md:h-24 bg-rose-50 text-rose-600 rounded-3xl flex items-center justify-center mb-6 md:mb-10 shadow-xl shadow-rose-50">
+                    <Clipboard className="w-8 h-8 md:w-12 md:h-12" />
                   </div>
-                  <h3 className="text-4xl font-black text-gray-950 mb-4 tracking-tighter">AI Assignment Solver</h3>
-                  <p className="text-gray-500 max-w-sm mb-10 text-lg font-medium leading-relaxed">Turn this PDF into a completed assignment. Gemini will research, explain, and solve every requirement.</p>
+                  <h3 className="text-2xl md:text-4xl font-black text-gray-950 mb-3 md:mb-4 tracking-tighter">Smart Assignment Solver</h3>
+                  <p className="text-gray-500 max-w-sm mb-8 md:mb-10 text-base md:text-lg font-medium leading-relaxed">Turn your PDF into a completed guide. We'll help research, explain, and solve every requirement for you.</p>
                   <button
                     onClick={triggerAssignment}
-                    className="bg-rose-600 text-white px-12 py-5 rounded-2xl font-black uppercase tracking-widest shadow-2xl shadow-rose-100 hover:scale-105 active:scale-95 transition-all flex items-center gap-3 text-sm"
+                    className="bg-rose-600 text-white px-8 md:px-12 py-4 md:py-5 rounded-2xl font-black uppercase tracking-widest shadow-2xl shadow-rose-100 hover:scale-105 active:scale-95 transition-all flex items-center gap-3 text-xs md:text-sm"
                   >
-                    Solve Assignment <Sparkles size={20} />
+                    Solve Assignment <Sparkles size={18} className="md:w-5 md:h-5" />
                   </button>
                 </div>
               )}
@@ -933,7 +947,7 @@ const DocumentArea: React.FC<DocumentAreaProps> = ({ tab, setTab, document, isGe
         )}
 
         {tab === 'quiz' && (
-          <div className="p-8 md:p-16 overflow-y-auto no-scrollbar flex-1 bg-white">
+          <div className="p-4 md:p-16 overflow-y-auto no-scrollbar flex-1 bg-white">
             {showResults && document.quiz ? (
               <QuizResults questions={document.quiz} onRetry={() => setShowResults(false)} onSaveResults={() => onSave('quiz')} />
             ) : document.quiz ? (

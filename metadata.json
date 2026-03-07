@@ -1,6 +1,6 @@
 {
-  "name": "VybStudy",
-  "description": "An advanced AI-powered study assistant that transforms PDFs, Word docs, and PowerPoints into summaries, interactive flashcards, quizzes, and audio experiences using Gemini 3.",
+  "name": "Study Mate",
+  "description": "Study Mate - The future of personalized learning. Designed for every student's success.",
   "requestFramePermissions": [
     "microphone"
   ]

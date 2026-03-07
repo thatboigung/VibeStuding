@@ -35,9 +35,6 @@ export interface Subject {
   id: string;
   name: string;
   documentIds: string[];
-  collectiveSummary?: string;
-  collectiveFlashcards?: Flashcard[];
-  collectiveQuiz?: QuizQuestion[];
 }
 
 export interface Flashcard {

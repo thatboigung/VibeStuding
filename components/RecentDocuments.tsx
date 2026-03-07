@@ -28,7 +28,7 @@ const RecentDocuments: React.FC<RecentDocumentsProps> = ({ documents, onSelect }
   };
 
   return (
-    <div className="mt-8 mb-10 px-4 max-w-6xl mx-auto">
+    <div className="">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
           <Clock size={20} className="text-indigo-500" />

@@ -26,6 +26,11 @@ interface SubscriptionContextType {
   setShowPricingModal: (show: boolean) => void;
   checkAccess: (feature: FeatureName, usageCount?: number) => { allowed: boolean; reason?: string };
   handleCheckout: (planId: SubscriptionTier) => void;
+  usageResetAt: string | null;
+  uploadCount: number;
+  quizCount: number;
+  podcastCount: number;
+  incrementUsage: (type: 'upload' | 'quiz' | 'podcast') => Promise<void>;
 }
 
 const SubscriptionContext = createContext<SubscriptionContextType | undefined>(undefined);
@@ -33,6 +38,10 @@ const SubscriptionContext = createContext<SubscriptionContextType | undefined>(u
 export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user } = useAuth();
   const [planId, setPlanId] = useState<SubscriptionTier>('free');
+  const [usageResetAt, setUsageResetAt] = useState<string | null>(null);
+  const [uploadCount, setUploadCount] = useState(0);
+  const [quizCount, setQuizCount] = useState(0);
+  const [podcastCount, setPodcastCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [showPricingModal, setShowPricingModal] = useState(false);
 
@@ -61,7 +70,7 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
       price: 6.99,
       interval: 'month',
       description: 'Power user features',
-      features: ['Everything in Exam Pass', 'AI Podcasts', 'Interactive Flow Maps'],
+      features: ['Everything in Exam Pass', 'Smart Podcasts', 'Interactive Flow Maps'],
       highlight: 'Most Popular',
       valueLabel: 'Total Mastery'
     },
@@ -87,7 +96,7 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
       // Step 1: Try to fetch the existing profile
       let { data, error } = await supabase
         .from('profiles')
-        .select('plan_id')
+        .select('plan_id, usage_reset_at, upload_count, quiz_count, podcast_count')
         .eq('id', user.id)
         .single();
 
@@ -95,8 +104,15 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
       if (error && error.code === 'PGRST116') { // PGRST116 is "no rows returned" for .single()
         const { data: newData, error: insertError } = await supabase
           .from('profiles')
-          .insert([{ id: user.id, plan_id: 'free' }])
-          .select('plan_id')
+          .insert([{
+            id: user.id,
+            plan_id: 'free',
+            usage_reset_at: new Date().toISOString(),
+            upload_count: 0,
+            quiz_count: 0,
+            podcast_count: 0
+          }])
+          .select('plan_id, usage_reset_at, upload_count, quiz_count, podcast_count')
           .single();
 
         if (insertError) {
@@ -115,6 +131,10 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
         setPlanId('free');
       } else {
         setPlanId((data?.plan_id as SubscriptionTier) || 'free');
+        setUsageResetAt(data?.usage_reset_at || null);
+        setUploadCount(data?.upload_count || 0);
+        setQuizCount(data?.quiz_count || 0);
+        setPodcastCount(data?.podcast_count || 0);
       }
     } catch (err) {
       console.error('Unexpected error fetching user plan:', err);
@@ -179,25 +199,38 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
     setLoading(true);
     try {
+      const now = new Date().toISOString();
       const { data, error } = await supabase
         .from('profiles')
-        .update({ plan_id: planId })
-        .eq('id', user.id)
+        .upsert({
+          id: user.id,
+          plan_id: planId,
+          usage_reset_at: now,
+          upload_count: 0,
+          quiz_count: 0,
+          podcast_count: 0
+        })
         .select();
 
-      if (error) throw error;
+      if (error) {
+        console.error('Database error during upgrade:', error);
+        throw error;
+      }
 
       if (!data || data.length === 0) {
-        alert('Failed to upgrade plan. No profile found.');
-        return;
+        throw new Error('No profile data returned from database.');
       }
 
       setPlanId(planId);
+      setUsageResetAt(now);
+      setUploadCount(0);
+      setQuizCount(0);
+      setPodcastCount(0);
       setShowPricingModal(false);
       alert(`Success! Your plan has been upgraded to ${planId.split('_')[0].charAt(0).toUpperCase() + planId.split('_')[0].slice(1)}.`);
-    } catch (err) {
-      console.error('Error upgrading plan:', err);
-      alert('Failed to upgrade plan. Please try again.');
+    } catch (err: any) {
+      console.error('Detailed Error upgrading plan:', err);
+      alert(`Failed to upgrade plan: ${err.message || 'Please try again.'}`);
     } finally {
       setLoading(false);
     }
@@ -205,6 +238,34 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   const refreshSubscription = async () => {
     await fetchUserPlan();
+  };
+
+  const incrementUsage = async (type: 'upload' | 'quiz' | 'podcast') => {
+    if (!user) return;
+
+    const column = type === 'upload' ? 'upload_count' : type === 'quiz' ? 'quiz_count' : 'podcast_count';
+    const currentVal = type === 'upload' ? uploadCount : type === 'quiz' ? quizCount : podcastCount;
+    const newVal = currentVal + 1;
+
+    // Optimistic update
+    if (type === 'upload') setUploadCount(newVal);
+    else if (type === 'quiz') setQuizCount(newVal);
+    else setPodcastCount(newVal);
+
+    try {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ [column]: newVal })
+        .eq('id', user.id);
+
+      if (error) throw error;
+    } catch (err) {
+      console.error(`Failed to increment ${type} count:`, err);
+      // Rollback optimistic update
+      if (type === 'upload') setUploadCount(currentVal);
+      else if (type === 'quiz') setQuizCount(currentVal);
+      else setPodcastCount(currentVal);
+    }
   };
 
   return (
@@ -220,7 +281,12 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
         showPricingModal,
         setShowPricingModal,
         checkAccess,
-        handleCheckout
+        handleCheckout,
+        usageResetAt,
+        uploadCount,
+        quizCount,
+        podcastCount,
+        incrementUsage
       }}
     >
       {children}

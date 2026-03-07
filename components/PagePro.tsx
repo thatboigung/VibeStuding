@@ -6,14 +6,14 @@ const ProPage: React.FC = () => {
     <main className="flex-1 px-4 md:px-0 py-8">
       <div className="max-w-5xl mx-auto space-y-8 text-center">
         <div className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-4">
-          <Sparkles size={14} className="animate-pulse" /> Vibe Pro
+          <Sparkles size={14} className="animate-pulse" /> Study Pro
         </div>
         <h1 className="text-4xl md:text-6xl font-black text-gray-900 tracking-tighter leading-none mb-6">
           Unleash Your Full <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Academic Potential.</span>
         </h1>
         <p className="text-xl text-gray-500 max-w-2xl mx-auto font-medium leading-relaxed mb-12">
-          Upgrade to Vibe Pro for unlimited document uploads, advanced reasoning models (Gemini Ultra), and priority support.
+          Upgrade to Study Pro for unlimited document uploads, advanced reasoning models (Gemini Ultra), and priority support.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-left">
@@ -56,7 +56,7 @@ const ProPage: React.FC = () => {
             <div className="absolute top-0 right-0 bg-indigo-600 text-white px-4 py-1 rounded-bl-2xl text-[10px] font-black uppercase tracking-widest">Popular</div>
             <div className="mb-6">
               <div className="flex justify-between items-start">
-                <h3 className="text-xl font-bold text-gray-900">Vibe Pro</h3>
+                <h3 className="text-xl font-bold text-gray-900">Study Pro</h3>
                 <Crown className="text-indigo-600" size={20} />
               </div>
               <p className="text-3xl font-black text-gray-900 mt-2">$6.99<span className="text-xs text-gray-400 font-medium">/mo</span></p>

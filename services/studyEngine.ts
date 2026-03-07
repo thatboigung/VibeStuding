@@ -2,9 +2,10 @@
 import { GoogleGenAI, Type, Modality } from "@google/genai";
 import { Document, PodcastPart, QuizConfig } from "../types";
 
-export const getGeminiModel = () => {
+export const getEngineModel = () => {
   return 'gemini-3-flash-preview';
 };
+
 
 async function withRetry<T>(fn: () => Promise<T>, maxRetries = 3): Promise<T> {
   let lastError: any;
@@ -35,9 +36,9 @@ async function withRetry<T>(fn: () => Promise<T>, maxRetries = 3): Promise<T> {
 
 export const generateSummary = async (base64Data: string, fileName: string, mimeType: string) => {
   return withRetry(async () => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-    const response = await ai.models.generateContent({
-      model: getGeminiModel(),
+    const engine = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const response = await engine.models.generateContent({
+      model: getEngineModel(),
       contents: {
         parts: [
           { inlineData: { mimeType, data: base64Data } },
@@ -51,9 +52,9 @@ export const generateSummary = async (base64Data: string, fileName: string, mime
 
 export const generatePodcastScript = async (base64Data: string, fileName: string, mimeType: string): Promise<PodcastPart[]> => {
   return withRetry(async () => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-    const response = await ai.models.generateContent({
-      model: getGeminiModel(),
+    const engine = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const response = await engine.models.generateContent({
+      model: getEngineModel(),
       contents: {
         parts: [
           { inlineData: { mimeType, data: base64Data } },
@@ -85,9 +86,9 @@ export const generatePodcastScript = async (base64Data: string, fileName: string
 
 export const generatePodcastAudio = async (script: PodcastPart[]): Promise<string> => {
   return withRetry(async () => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const engine = new GoogleGenAI({ apiKey: process.env.API_KEY });
     const fullScriptText = script.map(p => `${p.speaker}: ${p.text}`).join('\n\n');
-    const response = await ai.models.generateContent({
+    const response = await engine.models.generateContent({
       model: "gemini-2.5-flash-preview-tts",
       contents: [{ parts: [{ text: `High-fidelity human discussion. TTS the following:\n\n${fullScriptText}` }] }],
       config: {
@@ -108,9 +109,9 @@ export const generatePodcastAudio = async (script: PodcastPart[]): Promise<strin
 
 export const generateFlashcards = async (base64Data: string, mimeType: string, count: number) => {
   return withRetry(async () => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-    const response = await ai.models.generateContent({
-      model: getGeminiModel(),
+    const engine = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const response = await engine.models.generateContent({
+      model: getEngineModel(),
       contents: {
         parts: [
           { inlineData: { mimeType, data: base64Data } },
@@ -141,13 +142,13 @@ export const generateFlashcards = async (base64Data: string, mimeType: string, c
 
 export const generateQuiz = async (base64Data: string, mimeType: string, config: QuizConfig) => {
   return withRetry(async () => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const engine = new GoogleGenAI({ apiKey: process.env.API_KEY });
     const prompt = config.type === 'Exam'
       ? `Create a complex exam-style quiz with ${config.count} multi-step reasoning questions at ${config.complexity} level. Options should be distinct and challenging.`
       : `Create a general 10-minute study quiz with ${config.count} questions at ${config.complexity} level to check basic understanding.`;
 
-    const response = await ai.models.generateContent({
-      model: getGeminiModel(),
+    const response = await engine.models.generateContent({
+      model: getEngineModel(),
       contents: {
         parts: [
           { inlineData: { mimeType, data: base64Data } },
@@ -176,10 +177,10 @@ export const generateQuiz = async (base64Data: string, mimeType: string, config:
 
 export const generateCollectiveSummary = async (docs: Pick<Document, 'base64' | 'name' | 'mimeType'>[], subjectName: string) => {
   return withRetry(async () => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const engine = new GoogleGenAI({ apiKey: process.env.API_KEY });
     const parts = docs.map(doc => ({ inlineData: { mimeType: doc.mimeType || 'application/pdf', data: doc.base64 } }));
-    const response = await ai.models.generateContent({
-      model: getGeminiModel(),
+    const response = await engine.models.generateContent({
+      model: getEngineModel(),
       contents: {
         parts: [...parts, { text: `Synthesize these ${docs.length} documents for "${subjectName}". Use Markdown.` }],
       },
@@ -190,10 +191,10 @@ export const generateCollectiveSummary = async (docs: Pick<Document, 'base64' | 
 
 export const generateCollectiveFlashcards = async (docs: Pick<Document, 'base64' | 'name' | 'mimeType'>[], subjectName: string, count: number) => {
   return withRetry(async () => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const engine = new GoogleGenAI({ apiKey: process.env.API_KEY });
     const parts = docs.map(doc => ({ inlineData: { mimeType: doc.mimeType || 'application/pdf', data: doc.base64 } }));
-    const response = await ai.models.generateContent({
-      model: getGeminiModel(),
+    const response = await engine.models.generateContent({
+      model: getEngineModel(),
       contents: {
         parts: [...parts, {
           text: `Generate exactly ${count} deep-dive tutorial cards for the subject "${subjectName}" synthesizing these documents. 
@@ -221,10 +222,10 @@ export const generateCollectiveFlashcards = async (docs: Pick<Document, 'base64'
 
 export const generateCollectiveQuiz = async (docs: Pick<Document, 'base64' | 'name' | 'mimeType'>[], subjectName: string, count: number) => {
   return withRetry(async () => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const engine = new GoogleGenAI({ apiKey: process.env.API_KEY });
     const parts = docs.map(doc => ({ inlineData: { mimeType: doc.mimeType || 'application/pdf', data: doc.base64 } }));
-    const response = await ai.models.generateContent({
-      model: getGeminiModel(),
+    const response = await engine.models.generateContent({
+      model: getEngineModel(),
       contents: {
         parts: [...parts, { text: `Create a ${count}-question comprehensive quiz across these documents for the subject "${subjectName}". Return as JSON array of {question, options, correctAnswer (index 0-3)}.` }],
       },
@@ -249,9 +250,9 @@ export const generateCollectiveQuiz = async (docs: Pick<Document, 'base64' | 'na
 };
 export const generateDeepSummary = async (base64Data: string, fileName: string, mimeType: string) => {
   return withRetry(async () => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-    const response = await ai.models.generateContent({
-      model: getGeminiModel(),
+    const engine = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const response = await engine.models.generateContent({
+      model: getEngineModel(),
       contents: {
         parts: [
           { inlineData: { mimeType, data: base64Data } },
@@ -271,9 +272,9 @@ export const generateDeepSummary = async (base64Data: string, fileName: string, 
 
 export const generateAssignmentSolution = async (base64Data: string, fileName: string, mimeType: string) => {
   return withRetry(async () => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-    const response = await ai.models.generateContent({
-      model: getGeminiModel(),
+    const engine = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const response = await engine.models.generateContent({
+      model: getEngineModel(),
       contents: {
         parts: [
           { inlineData: { mimeType, data: base64Data } },

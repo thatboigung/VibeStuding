@@ -10,7 +10,7 @@ interface StudyToolsProps {
 const StudyTools: React.FC<StudyToolsProps> = ({ onToolSelect, isGenerating }) => {
   const tools = [
     { id: 'summary', name: 'Analysis', icon: Book, color: 'bg-blue-500', desc: 'Summary' },
-    { id: 'podcast', name: 'Podcast Vyb', icon: Headphones, color: 'bg-purple-500', desc: 'NotebookLM' },
+    { id: 'podcast', name: 'Podcast Vyb', icon: Headphones, color: 'bg-purple-500', desc: 'Audio Note' },
     { id: 'flashcards', name: 'Recall Flow', icon: Brain, color: 'bg-indigo-500', desc: 'Review' },
     { id: 'quiz', name: 'Vyb Test', icon: HelpCircle, color: 'bg-rose-500', desc: 'Quiz' }
   ];
@@ -29,7 +29,7 @@ const StudyTools: React.FC<StudyToolsProps> = ({ onToolSelect, isGenerating }) =
           </div>
           <h4 className="font-black text-gray-800 text-[11px] md:text-sm mb-0.5">{tool.name}</h4>
           <p className="text-[9px] md:text-xs text-gray-400 font-bold uppercase tracking-tight">{tool.desc}</p>
-          
+
           {isGenerating === tool.id && (
             <div className="absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center p-2 text-center animate-in fade-in duration-200">
               <div className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mb-1" />

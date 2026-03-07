@@ -32,7 +32,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenSidebar 
               <Zap className="w-5 h-5 text-yellow-300 fill-yellow-300" />
             </div>
             <div className="hidden sm:block">
-              <h1 className="text-base md:text-lg font-black tracking-tight leading-none uppercase italic">VibeStudin</h1>
+              <h1 className="text-base md:text-lg font-black tracking-tight leading-none uppercase italic">Study Mate</h1>
             </div>
           </div>
         </div>

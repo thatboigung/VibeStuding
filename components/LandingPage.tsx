@@ -28,7 +28,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Ace Your Courses.</span>
         </h1>
         <p className="text-xl text-gray-500 max-w-2xl font-medium leading-relaxed">
-          We've integrated the world's most advanced AI reasoning models directly into a workflow designed for academic performance.
+          We've integrated advanced reasoning models directly into a workflow designed for academic performance.
         </p>
       </div>
 
@@ -39,7 +39,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </div>
           <h3 className="text-2xl font-black text-gray-900 mb-4">Deep Content Extraction</h3>
           <p className="text-gray-500 font-medium leading-relaxed">
-            Upload PDFs, complex Word documents, or massive PowerPoint lecture decks. VibeStudin doesn't just "read" them—it builds a logical map of the content, understanding hierarchy, diagrams, and key definitions.
+            Upload PDFs and your essential study materials. Study Mate doesn't just "read" them—it builds a logical map of the content, understanding hierarchy, diagrams, and key definitions.
           </p>
         </div>
 
@@ -49,7 +49,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </div>
           <h3 className="text-2xl font-black text-gray-900 mb-4">Active Recall Generator</h3>
           <p className="text-gray-500 font-medium leading-relaxed">
-            Transform passive reading into active learning. Our AI automatically identifies the most testable concepts and generates custom flashcards and multiple-choice quizzes that challenge your retention.
+            Transform passive reading into active learning. Our platform automatically identifies the most testable concepts and generates custom flashcards and multiple-choice quizzes that challenge your retention.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </div>
           <h3 className="text-2xl font-black text-gray-900 mb-4">Collective Intelligence</h3>
           <p className="text-gray-500 font-medium leading-relaxed">
-            Group related documents into Subjects. Our AI can then synthesize information across multiple sources to provide a unified perspective on complex academic topics.
+            Group related documents into Subjects. Our engine can then synthesize information across multiple sources to provide a unified perspective on complex academic topics.
           </p>
         </div>
       </div>
@@ -98,7 +98,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
       </button>
 
       <div className="text-center mb-20 space-y-6">
-        <h2 className="text-xs font-black text-purple-600 uppercase tracking-[0.4em]">The Story Behind VibeStudin</h2>
+        <h2 className="text-xs font-black text-purple-600 uppercase tracking-[0.4em]">The Story Behind Study Mate</h2>
         <h1 className="text-4xl md:text-7xl font-black text-gray-900 tracking-tighter leading-none">
           Study should be <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">Intuitive.</span>
@@ -107,7 +107,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
 
       <div className="prose prose-xl mx-auto mb-20">
         <p className="text-xl text-gray-600 font-medium leading-relaxed text-center">
-          VibeStudin was born in a dorm room during finals week. We realized that traditional study methods were broken.
+          Study Mate was born in a dorm room during finals week. We realized that traditional study methods were broken.
           Students spend 80% of their time organizing, highlighting, and transcribing notes, leaving only 20% for actual learning.
         </p>
       </div>
@@ -118,21 +118,21 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
             <Target size={32} />
           </div>
           <h3 className="text-xl font-black text-gray-900">Our Goal</h3>
-          <p className="text-sm text-gray-500 font-medium">To flip the 80/20 ratio—using AI to handle the manual labor so you can focus on mastery.</p>
+          <p className="text-sm text-gray-500 font-medium">To flip the 80/20 ratio—using automation to handle the manual labor so you can focus on mastery.</p>
         </div>
         <div className="text-center space-y-4">
           <div className="bg-purple-50 text-purple-600 w-20 h-20 rounded-[2rem] flex items-center justify-center mx-auto shadow-lg shadow-purple-100">
             <Cpu size={32} />
           </div>
           <h3 className="text-xl font-black text-gray-900">Our Tech</h3>
-          <p className="text-sm text-gray-500 font-medium">Powered by Google Gemini 3, we offer state-of-the-art context windows and reasoning capacity.</p>
+          <p className="text-sm text-gray-500 font-medium">Powered by state-of-the-art models, we offer massive context windows and reasoning capacity.</p>
         </div>
         <div className="text-center space-y-4">
           <div className="bg-rose-50 text-rose-600 w-20 h-20 rounded-[2rem] flex items-center justify-center mx-auto shadow-lg shadow-rose-100">
             <Users size={32} />
           </div>
           <h3 className="text-xl font-black text-gray-900">Our Community</h3>
-          <p className="text-sm text-gray-500 font-medium">Join over 1,000 students globally who have already replaced their static notes with dynamic Vibe sessions.</p>
+          <p className="text-sm text-gray-500 font-medium">Join over 1,000 students globally who have already replaced their static notes with dynamic Study Hub.</p>
         </div>
       </div>
 
@@ -145,7 +145,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
         <h3 className="text-2xl font-black text-gray-900 mb-4">Meet the Flow Team</h3>
         <p className="text-gray-500 max-w-xl mx-auto mb-8 font-medium leading-relaxed">
           We're a team of students and engineers obsessed with productivity and the future of human learning.
-          VibeStudin is our contribution to a world where education is enhanced, not replaced, by AI.
+          Study Mate is our contribution to a world where education is enhanced by technology.
         </p>
         <div className="flex justify-center gap-6">
           <a href="#" className="p-3 bg-gray-50 rounded-2xl hover:bg-indigo-50 hover:text-indigo-600 transition-all">
@@ -170,7 +170,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           <div className="bg-gradient-to-br from-indigo-600 to-purple-600 p-2 rounded-xl shadow-lg shadow-indigo-200 group-hover:scale-105 transition-transform">
             <Zap className="text-yellow-300 w-6 h-6" />
           </div>
-          <h1 className="text-xl font-black text-gray-900 tracking-tight">VibeStudin</h1>
+          <h1 className="text-xl font-black text-gray-900 tracking-tight">Study Mate</h1>
         </div>
         <div className="hidden md:flex items-center gap-8 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">
           <button
@@ -209,16 +209,16 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                 </div>
 
                 <h1 className="text-5xl md:text-7xl font-black text-gray-900 tracking-tighter leading-[0.9]">
-                  Study with <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Confidance</span>
+                  Study with <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Confidence</span>
                 </h1>
 
                 <p className="text-xl text-gray-500 max-w-lg leading-relaxed font-medium">
-                  Master your course material in half the time. Turn boring PDFs, lecture slides, and notes into interactive study guides, custom quizzes, and audio notes you can listen to anywhere.
+                  Master your course material in half the time. Turn boring PDFs and study notes into interactive study guides, custom quizzes, and audio notes you can listen to anywhere.
                 </p>
 
                 <div className="flex flex-wrap gap-4 pt-4">
                   {[
-                    { icon: FileText, text: 'Multimodal AI' },
+                    { icon: FileText, text: 'Multimodal' },
                     { icon: Brain, text: 'Active Recall' },
                     { icon: Volume2, text: 'Audio Flows' }
                   ].map((item, i) => (
@@ -250,9 +250,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           <div className="flex flex-col items-center md:items-start gap-4">
             <div className="flex items-center gap-2">
               <Zap className="text-indigo-600 w-8 h-8" />
-              <h2 className="text-2xl font-black text-gray-900 tracking-tighter">VibeStudin</h2>
+              <h2 className="text-2xl font-black text-gray-900 tracking-tighter">Study Mate</h2>
             </div>
-            <p className="text-sm text-gray-400 font-medium max-w-[200px] text-center md:text-left">The ultimate AI study flow for modern learners.</p>
+            <p className="text-sm text-gray-400 font-medium max-w-[200px] text-center md:text-left">The ultimate study flow for modern learners.</p>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-12">
@@ -282,7 +282,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </div>
         </div>
         <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-gray-50 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-[10px] font-black text-gray-300 uppercase tracking-[0.5em]">VibeStudin AI • 2024</p>
+          <p className="text-[10px] font-black text-gray-300 uppercase tracking-[0.5em]">Study Mate • 2024</p>
           <div className="flex items-center gap-2 text-gray-300 text-[10px] font-black uppercase">
             Made with <Heart size={12} className="text-rose-400" /> by the flow team.
           </div>
